@@ -41,14 +41,13 @@ pytz==2024.2
 RapidFuzz==3.10.1
 requests==2.32.3
 s3transfer==0.16.0
-setuptools==75.1.0
 sgmllib3k==1.0.0
 shapely==2.0.6
 six==1.16.0
 soupsieve==2.6
 sqlparse==0.5.1
+typing_extensions==4.12.2
 tzdata==2024.2
 urllib3==2.2.3
 uWSGI==2.0.28
 wcwidth==0.2.13
-wheel==0.44.0

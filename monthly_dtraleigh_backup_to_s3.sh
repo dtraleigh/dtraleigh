@@ -10,27 +10,27 @@ BACKUP_DIR="/tmp/${PROJECT_NAME}_backup_$DATE"
 S3_BUCKET="s3://dtraleigh-django-backups/$DATE"
 DB1_NAME="develop"
 DB1_USER="develop"
-DB2_NAME="parcels"
-DB2_USER="dtraleigh_dba"
 
 # Prepare
 rm -rf "$BACKUP_DIR"
 mkdir -p "$BACKUP_DIR"
 
 # Backup codebase (excluding venv, logs, and static/media files)
-tar -czf "$BACKUP_DIR/codebase.tar.gz" -C "$PROJECT_DIR" . \
+# The --exclude options must come before -C and the folder: GNU tar 1.29+
+# (AlmaLinux 9) ignores excludes placed after it and exits with an error.
+tar -czf "$BACKUP_DIR/codebase.tar.gz" \
   --exclude='env*' \
   --exclude='*.log' \
   --exclude='static' \
   --exclude='media' \
-  --exclude='tmp'
+  --exclude='tmp' \
+  -C "$PROJECT_DIR" .
 
 # Backup virtualenv
 tar -czf "$BACKUP_DIR/venv.tar.gz" -C "$VENV_DIR" .
 
 # Backup PostgreSQL databases using .pgpass
 pg_dump -U "$DB1_USER" --host=localhost "$DB1_NAME" | gzip > "$BACKUP_DIR/${DB1_NAME}_db.sql.gz"
-pg_dump -U "$DB2_USER" --host=localhost "$DB2_NAME" | gzip > "$BACKUP_DIR/${DB2_NAME}_db.sql.gz"
 
 # Upload to S3
 aws s3 cp "$BACKUP_DIR" "$S3_BUCKET" --recursive

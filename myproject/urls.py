@@ -36,7 +36,6 @@ urlpatterns = [
     path("new_bern_main/", newbern_views.new_bern_main),
     path("filter_tod/", newbern_views.filter_tod),
     path("tod/", include("newBernTOD.urls")),
-    # path("parcels/", include("parcels.urls")),
     path("parking/", include("parking.urls")),
     path("transit/", include("transit.urls")),
     path("newsletter/", include("newsletter.urls")),

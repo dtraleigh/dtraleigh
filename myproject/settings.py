@@ -19,7 +19,7 @@ INTERNAL_IPS = [
     "127.0.0.1",
 ]
 
-# Nov 2024: Retiring newBernTOD and parcels
+# parcels app retired Nov 2024; its database was archived in Dec 2026 (dump kept locally).
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -76,8 +76,6 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "myproject.wsgi.application"
 
-DATABASE_ROUTERS = ["myproject.db_routers.ParcelRouter"]
-
 DATABASES = {
     "default": {
         "ENGINE": "django.contrib.gis.db.backends.postgis",
@@ -86,14 +84,6 @@ DATABASES = {
         "PASSWORD": env("DEFAULT_DB_PASS"),
         "HOST": env("DEFAULT_DB_HOST"),
         "PORT": env("DEFAULT_DB_PORT"),
-    },
-    "parcels": {
-        "ENGINE": "django.contrib.gis.db.backends.postgis",
-        "NAME": env("PARCELS_DB_NAME"),
-        "USER": env("PARCELS_DB_USER"),
-        "PASSWORD": env("PARCELS_DB_PASS"),
-        "HOST": env("PARCELS_DB_HOST"),
-        "PORT": env("PARCELS_DB_PORT"),
     }
 }
 
