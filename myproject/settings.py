@@ -212,6 +212,8 @@ LOGGING = {
 }
 
 GDAL_LIBRARY_PATH = env("GDAL_LIBRARY_PATH")
+# Optional. Set it when libgeos_c isn't in a standard library folder (e.g. on the AlmaLinux 9 server).
+GEOS_LIBRARY_PATH = env("GEOS_LIBRARY_PATH", default=None)
 X_FRAME_OPTIONS = "SAMEORIGIN"
 # OSM's tile servers require a Referer; Django's default "same-origin" strips it on cross-origin tile requests.
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
